@@ -17,13 +17,10 @@ export default async function Home() {
   const c = await cookies();
   const saved = (c.get("NEXT_LOCALE")?.value ?? "").toLowerCase();
 
-  if ((locales as readonly string[]).includes(saved)) {
-    redirect(`/${saved}`);
-  }
-
   const h = await headers();
   const accept = h.get("accept-language");
-  const auto = pickLocale(accept);
+  const preferredLocale = saved || pickLocale(accept);
+  const locale = preferredLocale === "en" ? "en" : "fr";
 
-  redirect(`/${auto}`);
+  redirect(`/${locale}/indie-map`);
 }
