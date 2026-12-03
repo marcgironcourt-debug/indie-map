@@ -13,6 +13,7 @@ export default function MobileMenu({ locale }: { locale: string }) {
   const isPros = (pathname || "").endsWith("/professionnels");
   const isContrib = (pathname || "").endsWith("/contribution");
   const isAbout = (pathname || "").endsWith("/a-propos");
+  const isMarketingSite = /\/(indie-map|professionnels|businesses|espace-personnel|personal)$/.test(pathname || "");
 
   const isFr = locale === "fr";
 
@@ -39,7 +40,7 @@ export default function MobileMenu({ locale }: { locale: string }) {
     };
   }, [locale]);
 
-  const canShowBar = !heroOpen && !isPrivacy && !isPros && !isContrib && !isAbout;
+  const canShowBar = !heroOpen && !isPrivacy && !isPros && !isContrib && !isAbout && !isMarketingSite;
 
   const title = "Indie Map";
 
